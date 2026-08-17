@@ -1,174 +1,932 @@
-AI-Powered Resume Filtering and Ranking
-🚀 Recent Upgrades & Features
-1. Multi-Branch/Field Resume Support: The skill extraction engine and database now support all major fields (Engineering, Commerce, Law, Medicine, Arts, etc.), not just IT. This enables universal applicability for any job domain.
+# 🤖 AI-Powered Resume Filtering & Ranking System
 
-2. Semantic (Meaning-Based) Matching: The system uses advanced semantic similarity (SBERT) to match resumes and job descriptions based on meaning, not just keywords. This improves ranking quality for diverse writing styles and fields.
+> **An intelligent, explainable, and field-agnostic hiring pipeline that automatically parses, evaluates, ranks, and learns from candidate resumes.**
 
-3. Job Description Deduplication: When a new job is created, the backend computes a hash of the job description text and checks for duplicates. If a job with the same description already exists for the company, it reuses the existing job instead of storing a duplicate. This saves storage and prevents redundant postings.
+AI-Powered Resume Filtering and Ranking is an end-to-end recruitment platform designed to automate the initial stages of candidate screening.
 
-4. Code Cleanup: Obsolete IT-only logic has been removed. All modules are now field-agnostic and extensible.
+The system accepts resume PDFs, extracts candidate information using NLP, compares candidates against job descriptions using **semantic similarity and rule-based scoring**, produces an explainable ranking, and continuously improves through **recruiter feedback and model retraining**.
 
-5. Documentation: README and module docs have been updated to reflect these changes. See below for details.
+Unlike traditional keyword-based resume screening systems, this platform is designed to work across **multiple academic and professional domains**, including Engineering, Commerce, Law, Medicine, Arts, Management, and more.
 
-This project is a complete hiring pipeline that converts resume uploads into ranked, explainable candidate recommendations.
+---
 
-It combines:
+## ✨ Key Features
 
-Resume PDF parsing.
-NLP feature extraction.
-Semantic and rule-based scoring.
-Feedback-driven model retraining.
-Recruiter and candidate web workflows.
-1. Business problem solved
-Manual resume screening is slow and inconsistent. This platform automates shortlist generation while preserving explainability.
+### 🌐 1. Multi-Branch & Field-Agnostic Resume Support
 
-Core outcomes:
+The resume and skill extraction pipeline is no longer restricted to IT-related roles.
 
-Faster filtering.
-More relevant ranking.
-Transparent score breakdown.
-Continuous learning from recruiter decisions.
-2. Complete architecture overview
-Main modules:
+The system supports candidates and jobs across major professional domains:
 
-Frontend/ Role: recruiter and candidate UI.
-Backend/ Role: API gateway, storage orchestration, async pipeline trigger, feedback APIs.
-Resume_Parser/ Role: PDF to text conversion with OCR fallback.
-Nlp_Engine/ Role: text to structured candidate features.
-Ai_Scoring/ Role: score calculation, ranking logic, model retraining.
-Supporting pieces:
+* Engineering
+* Computer Science & IT
+* Commerce & Finance
+* Business & Management
+* Law
+* Medicine & Healthcare
+* Arts & Humanities
+* Education
+* Science
+* Marketing & Sales
+* And other extensible domains
 
-start-dev.ps1 Role: local startup helper and environment bootstrap.
-requirements.txt Role: central Python dependency install point.
-3. End-to-end click-to-response flow
-Recruiter setup flow
-Recruiter registers/logs in from frontend.
-Frontend calls backend auth endpoints.
-Backend validates and stores company records.
-Recruiter creates job with title and description.
-Backend stores job document and exposes it via job APIs.
-Candidate apply flow
-Candidate opens a job and submits details plus resume PDF.
-Frontend sends multipart request to apply endpoint.
-Backend validates payload and file.
-Backend saves resume file to storage.
-Backend inserts initial application record with status processing.
-Backend starts background thread for heavy processing.
-Backend immediately returns success with processing status.
-AI processing flow
-Pipeline reads saved resume PDF.
-Resume Parser extracts and cleans text.
-Pipeline converts job description to text input.
-NLP Engine extracts job requirements and resume features.
-AI Scoring computes semantic and component scores.
-If trained model exists, ML score is used.
-Backend updates application with final fields:
-Total score.
-Component scores.
-Rank metadata.
-Status selected/rejected by threshold.
-If selected and SMTP is configured, email is sent.
-Recruiter decision feedback flow
-Recruiter marks selected/rejected manually.
-Frontend posts feedback payload.
-Backend stores labeled feedback row.
-Backend checks retraining threshold and minimum sample requirements.
-AI model retrains when conditions are met.
-Future scoring uses improved model behavior.
-4. Detailed module map with key files
-Backend key files:
+The NLP pipeline is designed to extract relevant skills, education, experience, and requirements without relying on an IT-only skill dictionary.
 
-Backend/app/routes/application_routes.py Handles apply endpoint, status polling, and feedback path.
-Backend/app/services/pipeline_service.py Bridges parser, NLP, and scoring.
-Backend/app/services/email_service.py SMTP email delivery with retries.
-Backend/app/config.py Environment-driven configuration.
-Resume Parser key files:
+---
 
-Resume_Parser/resume_parser.py Main parse orchestration.
-Resume_Parser/ocr_parser.py OCR fallback for scanned PDFs.
-Resume_Parser/text_cleaner.py Output text cleanup.
-Resume_Parser/batch_parser.py Batch parse flow.
-NLP Engine key files:
+### 🧠 2. Semantic Meaning-Based Matching
 
-Nlp_Engine/Nlp_service.py Main NLP orchestrator.
-Nlp_Engine/job_description_parser.py JD requirement extraction.
-Nlp_Engine/skill_extractor.py Skill detection.
-Nlp_Engine/experience_calculator.py Experience estimates.
-Nlp_Engine/output_formatter.py Stable output schema.
-AI Scoring key files:
+The system uses **SBERT-based semantic similarity** to compare resumes with job descriptions.
 
-Ai_Scoring/Ai_Scoring/scorer.py Scoring control and final output assembly.
-Ai_Scoring/Ai_Scoring/semantic_matcher.py Semantic similarity.
-Ai_Scoring/Ai_Scoring/model_trainer.py Feedback-based retraining.
-Frontend key files:
+Instead of relying only on exact keyword matches:
 
-Frontend/react-project/src/pages/ApplyJob.jsx Candidate apply page.
-Frontend/react-project/src/pages/dashboard/Resumes.jsx Recruiter application review page.
-Frontend/react-project/src/api/index.js Central API integration.
-5. Scoring logic summary
-Current scoring combines:
+```text
+Resume:
+"Developed predictive models using Python and statistical learning."
 
-Semantic match score.
-Experience score.
-Education score.
-Fallback blended score exists for reliability when no trained model is available.
+Job Description:
+"Looking for a candidate experienced in machine learning and Python."
+```
 
-Explainability fields are returned to backend and frontend for transparency.
+The system can recognize that these descriptions are semantically related even when the wording is different.
 
-6. Data persistence summary
-Mongo collections include:
+This improves matching for:
 
-Company records.
-Job records.
-Application records with full score metadata.
-Feedback records used for retraining.
-Stored files include:
+* Different writing styles
+* Synonyms
+* Related terminology
+* Domain-specific language
+* Non-IT job descriptions
+* Resumes with varied formatting and wording
 
-Uploaded resumes.
-Temporary text artifacts for pipeline processing.
-7. Environment and setup details
-Prerequisites:
+---
 
-Python 3.10+
-Node.js 18+
-MongoDB running locally or remotely.
-Tesseract OCR installed for scanned PDFs.
-Primary setup:
+### ♻️ 3. Job Description Deduplication
 
-Install Python dependencies from project root: pip install -r requirements.txt
-Install frontend dependencies: cd Frontend/react-project npm install
-Start services from project root: ./start-dev.ps1
-Environment files:
+When a recruiter creates a new job, the backend generates a hash from the job description.
 
+Before creating a new record, the system checks whether the same description already exists for that company.
+
+If a duplicate is found:
+
+```text
+New Job Description
+        ↓
+Generate Hash
+        ↓
+Check Existing Jobs
+        ↓
+ ┌───────────────┐
+ │ Duplicate?    │
+ └───────┬───────┘
+         │
+    Yes  │  No
+     ↓   │   ↓
+Reuse    │ Create
+Existing │ New Job
+Job      │
+```
+
+This helps:
+
+* Prevent duplicate job records
+* Reduce unnecessary storage
+* Keep recruiter dashboards clean
+* Avoid redundant processing
+
+---
+
+### 📄 4. Intelligent Resume PDF Parsing
+
+The resume processing pipeline supports normal text-based PDFs as well as scanned documents.
+
+Processing flow:
+
+```text
+Resume PDF
+    ↓
+PDF Text Extraction
+    ↓
+Is Text Available?
+   ↙        ↘
+ Yes        No
+ ↓           ↓
+Clean Text  OCR
+ ↓           ↓
+ └─────┬─────┘
+       ↓
+ Structured Resume Data
+```
+
+For scanned resumes, the system uses **OCR fallback processing** to extract text.
+
+---
+
+### 📊 5. Explainable Candidate Scoring
+
+Candidates are not ranked using a single black-box number.
+
+The scoring pipeline combines multiple components, including:
+
+* Semantic Match Score
+* Experience Score
+* Education Score
+* ML-based Score when a trained model is available
+* Fallback blended score for reliability
+
+The resulting score metadata is returned to the frontend so recruiters can understand **why a candidate received a particular ranking**.
+
+---
+
+### 🔄 6. Feedback-Driven Model Retraining
+
+Recruiter decisions are captured as labeled feedback.
+
+For example:
+
+```text
+Recruiter Decision
+       ↓
+Selected / Rejected
+       ↓
+Feedback Stored
+       ↓
+Check Training Threshold
+       ↓
+Enough Data?
+   ↙          ↘
+ No           Yes
+ ↓             ↓
+Continue      Retrain Model
+Monitoring        ↓
+                  ↓
+          Improved Scoring
+```
+
+As more recruiter decisions are collected, the system can retrain the scoring model and improve future candidate ranking.
+
+---
+
+## 🎯 Business Problem
+
+Traditional resume screening is:
+
+* Time-consuming
+* Inconsistent
+* Difficult to scale
+* Highly dependent on manual keyword matching
+* Difficult to standardize across recruiters
+
+This platform automates the initial screening process while keeping recruiters in control of the final decision.
+
+### Core Business Outcomes
+
+| Problem                 | Solution                      |
+| ----------------------- | ----------------------------- |
+| Large number of resumes | Automated filtering           |
+| Keyword-only matching   | Semantic similarity           |
+| Manual ranking          | Automated candidate ranking   |
+| Inconsistent screening  | Standardized scoring          |
+| Lack of transparency    | Explainable score components  |
+| Repeated job postings   | Job description deduplication |
+| Static scoring          | Feedback-driven retraining    |
+
+---
+
+# 🏗️ System Architecture
+
+The platform is divided into five major layers:
+
+```text
+                    ┌─────────────────────┐
+                    │      Frontend       │
+                    │   React Web App     │
+                    └──────────┬──────────┘
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │       Backend       │
+                    │   API + Workflows   │
+                    └──────────┬──────────┘
+                               │
+              ┌────────────────┼────────────────┐
+              │                │                │
+              ▼                ▼                ▼
+      ┌──────────────┐ ┌──────────────┐ ┌──────────────┐
+      │ Resume Parser│ │  NLP Engine  │ │ AI Scoring   │
+      │ PDF + OCR    │ │ Requirements │ │ Ranking + ML │
+      └──────────────┘ └──────────────┘ └──────────────┘
+              │                │                │
+              └────────────────┼────────────────┘
+                               ▼
+                    ┌─────────────────────┐
+                    │      MongoDB        │
+                    │ Jobs / Applications │
+                    │ Feedback / Company  │
+                    └─────────────────────┘
+```
+
+---
+
+# 🔄 End-to-End Workflow
+
+## 1. Recruiter Workflow
+
+```text
+Recruiter
+   ↓
+Register / Login
+   ↓
+Create Job
+   ↓
+Enter Job Description
+   ↓
+Backend Generates JD Hash
+   ↓
+Check for Duplicate
+   ↓
+Create / Reuse Job
+   ↓
+Job Available to Candidates
+```
+
+The frontend communicates with the backend through REST APIs for authentication, job management, and application processing.
+
+---
+
+## 2. Candidate Application Workflow
+
+```text
+Candidate Opens Job
+        ↓
+Enters Candidate Details
+        ↓
+Uploads Resume PDF
+        ↓
+Frontend → Backend
+        ↓
+Payload + File Validation
+        ↓
+Resume Saved to Storage
+        ↓
+Application Created
+        ↓
+Status = Processing
+        ↓
+Background Processing Started
+        ↓
+Immediate API Response
+```
+
+Heavy resume processing runs asynchronously so the candidate does not have to wait for the entire AI pipeline to complete before receiving a response.
+
+---
+
+## 3. AI Processing Pipeline
+
+```text
+Resume PDF
+     ↓
+Resume Parser
+     ↓
+Text Extraction
+     ↓
+OCR Fallback if Required
+     ↓
+Text Cleaning
+     ↓
+NLP Engine
+     ↓
+Resume Feature Extraction
+     +
+Job Requirement Extraction
+     ↓
+Semantic Matching
+     ↓
+Experience / Education Scoring
+     ↓
+ML Model Scoring (if available)
+     ↓
+Final Score
+     ↓
+Candidate Ranking
+     ↓
+Selection Threshold
+     ↓
+Selected / Rejected
+```
+
+If the candidate reaches the configured selection threshold and SMTP is configured, the system can automatically send a selection email.
+
+---
+
+# 🧠 AI & NLP Pipeline
+
+The intelligence layer consists of three major components.
+
+## Resume Feature Extraction
+
+The NLP engine extracts structured information such as:
+
+* Skills
+* Education
+* Experience
+* Job-relevant terminology
+* Other candidate attributes required by the scoring pipeline
+
+## Job Requirement Extraction
+
+Job descriptions are analyzed to identify:
+
+* Required skills
+* Relevant qualifications
+* Experience expectations
+* Job-related semantic information
+
+## Semantic Matching
+
+The system uses SBERT embeddings to represent resume and job-description text in a semantic vector space.
+
+Conceptually:
+
+```text
+Resume Text ──────► SBERT ──────► Resume Embedding
+                                      │
+                                      │ Similarity
+                                      ▼
+Job Description ─► SBERT ──────► Job Embedding
+```
+
+The resulting similarity contributes to the candidate's overall ranking.
+
+---
+
+# 📈 Scoring System
+
+The current scoring architecture combines multiple signals:
+
+```text
+                ┌────────────────────┐
+                │ Semantic Match      │
+                └─────────┬──────────┘
+                          │
+                ┌─────────▼──────────┐
+                │ Experience Score    │
+                └─────────┬──────────┘
+                          │
+                ┌─────────▼──────────┐
+                │ Education Score    │
+                └─────────┬──────────┘
+                          │
+                          ▼
+                ┌────────────────────┐
+                │ Final Score / ML   │
+                │ Scoring Pipeline   │
+                └─────────┬──────────┘
+                          ▼
+                ┌────────────────────┐
+                │ Candidate Ranking  │
+                └────────────────────┘
+```
+
+When a trained model is available, the system can incorporate the ML score.
+
+When sufficient training data is unavailable, a fallback blended scoring mechanism ensures the system remains operational.
+
+### Explainability
+
+The scoring output includes component-level metadata rather than returning only a final score.
+
+This allows the frontend to present recruiters with a transparent view of candidate evaluation.
+
+---
+
+# 🔁 Recruiter Feedback & Continuous Learning
+
+Recruiter decisions are treated as labeled feedback.
+
+Example:
+
+```text
+Candidate A → Selected
+Candidate B → Rejected
+Candidate C → Selected
+Candidate D → Rejected
+```
+
+These decisions are stored as feedback records.
+
+When the configured data requirements are satisfied, the model trainer can use this feedback to retrain the scoring model.
+
+The system therefore follows a continuous improvement cycle:
+
+```text
+Applications
+     ↓
+AI Ranking
+     ↓
+Recruiter Decisions
+     ↓
+Feedback Dataset
+     ↓
+Model Retraining
+     ↓
+Improved Ranking
+     ↓
+Future Applications
+```
+
+The system also verifies that the feedback dataset satisfies the configured requirements, including sufficient feedback volume and appropriate label diversity.
+
+---
+
+# 🧩 Project Structure
+
+```text
+AI-Resume-Filtering/
+│
+├── Backend/
+│   ├── app/
+│   │   ├── routes/
+│   │   │   └── application_routes.py
+│   │   ├── services/
+│   │   │   ├── pipeline_service.py
+│   │   │   └── email_service.py
+│   │   └── config.py
+│   ├── .env
+│   └── .env.example
+│
+├── Resume_Parser/
+│   ├── resume_parser.py
+│   ├── ocr_parser.py
+│   ├── text_cleaner.py
+│   ├── batch_parser.py
+│   └── README.md
+│
+├── Nlp_Engine/
+│   ├── Nlp_service.py
+│   ├── job_description_parser.py
+│   ├── skill_extractor.py
+│   ├── experience_calculator.py
+│   ├── output_formatter.py
+│   └── README.md
+│
+├── Ai_Scoring/
+│   ├── Ai_Scoring/
+│   │   ├── scorer.py
+│   │   ├── semantic_matcher.py
+│   │   └── model_trainer.py
+│   └── README.md
+│
+├── Frontend/
+│   └── react-project/
+│       ├── src/
+│       │   ├── pages/
+│       │   │   ├── ApplyJob.jsx
+│       │   │   └── dashboard/
+│       │   │       └── Resumes.jsx
+│       │   └── api/
+│       │       └── index.js
+│       ├── .env
+│       └── .env.example
+│
+├── requirements.txt
+├── start-dev.ps1
+└── README.md
+```
+
+---
+
+# 🔑 Important Modules
+
+## Backend
+
+### `application_routes.py`
+
+Responsible for:
+
+* Resume application endpoint
+* Application status polling
+* Recruiter feedback
+* Application workflow coordination
+
+### `pipeline_service.py`
+
+Acts as the bridge between:
+
+```text
+Resume Parser
+      ↓
+NLP Engine
+      ↓
+AI Scoring
+```
+
+### `email_service.py`
+
+Handles:
+
+* SMTP configuration
+* Selection emails
+* Retry behavior
+* Email delivery errors
+
+---
+
+## Resume Parser
+
+### `resume_parser.py`
+
+Main resume parsing orchestration.
+
+### `ocr_parser.py`
+
+Fallback parser for scanned/image-based resumes.
+
+### `text_cleaner.py`
+
+Normalizes and cleans extracted resume text.
+
+### `batch_parser.py`
+
+Supports processing multiple resumes in a batch workflow.
+
+---
+
+## NLP Engine
+
+### `Nlp_service.py`
+
+Main NLP orchestration layer.
+
+### `job_description_parser.py`
+
+Extracts structured requirements from job descriptions.
+
+### `skill_extractor.py`
+
+Identifies relevant candidate skills across different professional domains.
+
+### `experience_calculator.py`
+
+Estimates and structures candidate experience.
+
+### `output_formatter.py`
+
+Produces a stable structured output schema for downstream scoring.
+
+---
+
+## AI Scoring
+
+### `scorer.py`
+
+Controls the scoring pipeline and assembles final scoring output.
+
+### `semantic_matcher.py`
+
+Performs semantic similarity between job descriptions and resumes.
+
+### `model_trainer.py`
+
+Uses recruiter feedback to train and improve the scoring model.
+
+---
+
+## Frontend
+
+### `ApplyJob.jsx`
+
+Candidate-facing application page for submitting:
+
+* Candidate information
+* Resume PDF
+* Job application
+
+### `Resumes.jsx`
+
+Recruiter-facing application review interface for:
+
+* Viewing candidates
+* Reviewing scores
+* Comparing rankings
+* Providing selection/rejection feedback
+
+### `api/index.js`
+
+Centralized frontend API integration layer.
+
+---
+
+# 💾 Data Persistence
+
+The application uses MongoDB for structured application data.
+
+### Main Collections
+
+| Collection   | Purpose                                 |
+| ------------ | --------------------------------------- |
+| Companies    | Recruiter/company information           |
+| Jobs         | Job postings and descriptions           |
+| Applications | Candidate applications and AI scores    |
+| Feedback     | Recruiter decisions used for retraining |
+
+### File Storage
+
+The system stores:
+
+* Uploaded resume PDFs
+* Temporary text-processing artifacts
+
+---
+
+# 🛠️ Technology Stack
+
+### Frontend
+
+* React
+* JavaScript
+* REST API integration
+
+### Backend
+
+* Python
+* REST APIs
+* Background processing
+* SMTP integration
+
+### AI / NLP
+
+* NLP-based feature extraction
+* SBERT semantic embeddings
+* Rule-based scoring
+* Machine-learning model retraining
+
+### Document Processing
+
+* PDF text extraction
+* OCR fallback using Tesseract
+* Text cleaning and normalization
+
+### Database
+
+* MongoDB
+
+---
+
+# ⚙️ Installation & Setup
+
+## Prerequisites
+
+Make sure the following are installed:
+
+* **Python 3.10+**
+* **Node.js 18+**
+* **MongoDB**
+* **Tesseract OCR**
+
+MongoDB can run either locally or through a remote deployment.
+
+---
+
+## 1. Install Backend Dependencies
+
+From the project root:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 2. Install Frontend Dependencies
+
+```bash
+cd Frontend/react-project
+npm install
+```
+
+---
+
+## 3. Configure Environment Variables
+
+Create the required environment files:
+
+```text
 Backend/.env
 Backend/.env.example
+
 Frontend/react-project/.env
 Frontend/react-project/.env.example
-8. Operational troubleshooting
-If applications remain in processing:
+```
 
-Check backend logs for parser/NLP/scoring errors.
-Verify file storage permissions.
-Verify NLP output generation.
-If selection email is not sent:
+Do not commit real credentials or secrets to source control.
 
-Verify SMTP settings in backend env.
-Verify SMTP_HOST is mail server host, not email address.
-Verify candidate status reached selected threshold.
-If model never retrains:
+---
 
-Verify feedback volume.
-Verify both positive and negative labels exist.
-Verify retraining thresholds in env config.
-9. Security and quality notes
-Keep real secrets out of tracked files.
-Use .env.example templates for portability.
-Validate all incoming payloads.
-Preserve explainability in score outputs.
-10. Detailed module docs
+## 4. Start the Application
+
+From the project root:
+
+```powershell
+./start-dev.ps1
+```
+
+The startup script handles local development service initialization.
+
+---
+
+# 🔐 Security & Quality Practices
+
+The project follows several security and reliability practices:
+
+* Secrets are stored in environment variables.
+* `.env.example` files are provided for configuration reference.
+* Incoming API payloads are validated.
+* Resume uploads are validated before processing.
+* Explainability metadata is preserved throughout the scoring pipeline.
+* SMTP credentials are not hardcoded.
+* Processing failures should be logged for troubleshooting.
+
+### Important
+
+Never commit:
+
+```text
+.env
+API keys
+Database credentials
+SMTP passwords
+Private certificates
+Production secrets
+```
+
+---
+
+# 🐛 Troubleshooting
+
+## Applications remain in `processing`
+
+Check:
+
+1. Backend logs
+2. Resume file permissions
+3. PDF parsing output
+4. OCR availability
+5. NLP output generation
+6. AI scoring errors
+7. MongoDB connectivity
+
+---
+
+## Selection email is not sent
+
+Verify:
+
+* SMTP configuration
+* `SMTP_HOST` contains the mail server hostname
+* SMTP credentials are correct
+* Candidate reached the configured selection threshold
+* SMTP service is reachable
+
+> `SMTP_HOST` should contain the mail server host, not an email address.
+
+---
+
+## Model does not retrain
+
+Check:
+
+* Feedback volume
+* Retraining threshold configuration
+* Minimum sample requirements
+* Presence of both positive and negative labels
+* Model training logs
+* Database feedback records
+
+---
+
+# 📚 Module Documentation
+
+Detailed documentation is available inside each major module:
+
+```text
 Backend/README.md
 Resume_Parser/README.md
 Nlp_Engine/README.md
 Ai_Scoring/README.md
 Frontend/README.md
-Each module README contains file-level detail, processing flow, troubleshooting, and interview preparation.
+```
+
+Each module README contains:
+
+* Architecture details
+* File-level responsibilities
+* Processing flow
+* Configuration information
+* Troubleshooting
+* Development notes
+* Interview preparation material
+
+---
+
+# 🚀 Recent Upgrades
+
+### Version Highlights
+
+**Multi-domain support**
+
+The system has been redesigned from an IT-focused resume screening engine into a field-agnostic hiring platform.
+
+**Semantic matching**
+
+SBERT-based semantic similarity has been integrated to improve matching beyond exact keyword overlap.
+
+**Job deduplication**
+
+Job descriptions are hashed and checked before insertion to prevent duplicate job records.
+
+**Architecture cleanup**
+
+Obsolete IT-specific logic has been removed and modules have been redesigned for extensibility.
+
+**Documentation improvements**
+
+Module-level documentation and the main project README have been updated to reflect the current architecture.
+
+---
+
+# 🔮 Future Improvements
+
+Potential extensions include:
+
+* Advanced recruiter analytics
+* Candidate-job recommendation systems
+* Multi-language resume support
+* More sophisticated fairness and bias monitoring
+* Explainable AI dashboards
+* Skill-gap analysis
+* Candidate similarity search
+* Interview recommendation scoring
+* Advanced ranking models
+* Cloud-based asynchronous processing
+* Vector database integration
+* Role-specific scoring configuration
+
+---
+
+# 🎯 Project Impact
+
+This project demonstrates the integration of:
+
+* Full-stack web development
+* Natural Language Processing
+* Semantic AI
+* Machine Learning
+* Resume document processing
+* OCR
+* MongoDB
+* Background processing
+* REST APIs
+* Automated email workflows
+* Feedback-driven model improvement
+
+The result is an **end-to-end intelligent recruitment pipeline** capable of transforming raw resume uploads into ranked and explainable candidate recommendations.
+
+---
+
+# 📌 Summary
+
+The platform follows a complete hiring workflow:
+
+```text
+Recruiter Creates Job
+        ↓
+Candidate Applies
+        ↓
+Resume PDF Uploaded
+        ↓
+PDF / OCR Parsing
+        ↓
+NLP Feature Extraction
+        ↓
+Job Requirement Extraction
+        ↓
+Semantic Matching
+        ↓
+AI + Rule-Based Scoring
+        ↓
+Candidate Ranking
+        ↓
+Recruiter Decision
+        ↓
+Feedback Collection
+        ↓
+Model Retraining
+        ↓
+Improved Future Ranking
+```
+
+**The core goal is simple:**
+
+> Transform resume screening from a slow, keyword-heavy manual process into a scalable, semantic, explainable, and continuously improving AI-assisted hiring workflow.
