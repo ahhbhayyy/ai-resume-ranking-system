@@ -1,4 +1,4 @@
-# 🤖 AI-Powered Resume Filtering & Ranking System
+#  AI-Powered Resume Filtering & Ranking System
 
 > **An intelligent, explainable, and field-agnostic hiring pipeline that automatically parses, evaluates, ranks, and learns from candidate resumes.**
 
