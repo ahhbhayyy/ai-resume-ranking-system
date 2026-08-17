@@ -1,0 +1,48 @@
+  Root Directory: C:\proj\AI-Powered-Resume-Filtering-and-Ranking-main\Backend
+  Current Directory: C:\proj\AI-Powered-Resume-Filtering-and-Ranking-main\Backend\Nlp_Engine
+✓ NLP Engine Configuration Loaded
+  Input Folder: C:\proj\AI-Powered-Resume-Filtering-and-Ranking-main\Backend\Resume_Parser\parsed_resumes
+  Job Description: C:\proj\AI-Powered-Resume-Filtering-and-Ranking-main\Backend\Resume_Parser\Parsed_JD
+  Output File: C:\proj\AI-Powered-Resume-Filtering-and-Ranking-main\Backend\Nlp_Engine\output\nlp_extracted_data.json
+✓ NLP Engine Loaded (Batch + Microservice Mode)
+✓ Resume Parser Package Loaded
+[startup] MongoDB already running on localhost:27017
+2026-04-26 18:48:08,991 INFO app - MongoDB connection established
+2026-04-26 18:48:09,025 INFO app.utils.email_queue - Background email worker started
+2026-04-26 18:48:09,043 INFO app.utils.ttl_indexes - Database indexes ensured (audit TTL=90d, rate-limit TTL=7d)
+[startup] Starting server on port 5000 (debug=False)
+ * Serving Flask app 'app'
+ * Debug mode: off
+2026-04-26 18:48:09,075 INFO werkzeug - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.29.134:5000
+2026-04-26 18:48:09,075 INFO werkzeug - [33mPress CTRL+C to quit[0m
+2026-04-26 18:48:15,535 INFO werkzeug - 127.0.0.1 - - [26/Apr/2026 18:48:15] "GET /api/health HTTP/1.1" 200 -
+2026-04-26 18:48:26,409 INFO werkzeug - 127.0.0.1 - - [26/Apr/2026 18:48:26] "GET /api/health HTTP/1.1" 200 -
+2026-04-26 18:48:39,064 INFO app.services.email_service - Attempting to send email to lesnar.abhay@gmail.com via smtp.gmail.com:587
+2026-04-26 18:48:42,385 INFO app.services.email_service - Email sent successfully to lesnar.abhay@gmail.com
+2026-04-26 18:48:42,392 INFO app.routes.company_routes - Selection email sent to lesnar.abhay@gmail.com for company codex_email_verify_9b20ad1f23
+2026-04-26 18:48:42,393 INFO werkzeug - 127.0.0.1 - - [26/Apr/2026 18:48:42] "POST /api/company/codex_email_verify_9b20ad1f23/email-template/send HTTP/1.1" 200 -
+2026-04-26 18:49:53,073 INFO werkzeug - 127.0.0.1 - - [26/Apr/2026 18:49:53] "GET /api/company/1edfd5aa4bc5453293a5561a591ee8ff/jobs HTTP/1.1" 200 -
+2026-04-26 18:49:53,102 INFO werkzeug - 127.0.0.1 - - [26/Apr/2026 18:49:53] "GET /api/company/1edfd5aa4bc5453293a5561a591ee8ff/jobs HTTP/1.1" 200 -
+2026-04-26 18:49:55,849 INFO werkzeug - 127.0.0.1 - - [26/Apr/2026 18:49:55] "GET /api/company/1edfd5aa4bc5453293a5561a591ee8ff/email-template HTTP/1.1" 200 -
+2026-04-26 18:49:55,865 INFO werkzeug - 127.0.0.1 - - [26/Apr/2026 18:49:55] "GET /api/company/1edfd5aa4bc5453293a5561a591ee8ff/email-template HTTP/1.1" 200 -
+2026-04-26 18:50:04,970 INFO werkzeug - 127.0.0.1 - - [26/Apr/2026 18:50:04] "GET /api/company/1edfd5aa4bc5453293a5561a591ee8ff/resumes HTTP/1.1" 200 -
+2026-04-26 18:50:04,990 INFO werkzeug - 127.0.0.1 - - [26/Apr/2026 18:50:04] "GET /api/company/1edfd5aa4bc5453293a5561a591ee8ff/resumes HTTP/1.1" 200 -
+2026-04-26 18:50:14,472 INFO werkzeug - 127.0.0.1 - - [26/Apr/2026 18:50:14] "GET /api/company/1edfd5aa4bc5453293a5561a591ee8ff/email-template HTTP/1.1" 200 -
+2026-04-26 18:50:14,495 INFO werkzeug - 127.0.0.1 - - [26/Apr/2026 18:50:14] "GET /api/company/1edfd5aa4bc5453293a5561a591ee8ff/email-template HTTP/1.1" 200 -
+2026-04-26 18:50:15,129 INFO werkzeug - 127.0.0.1 - - [26/Apr/2026 18:50:15] "GET /api/company/1edfd5aa4bc5453293a5561a591ee8ff/score-threshold HTTP/1.1" 200 -
+2026-04-26 18:50:15,145 INFO werkzeug - 127.0.0.1 - - [26/Apr/2026 18:50:15] "GET /api/company/1edfd5aa4bc5453293a5561a591ee8ff/score-threshold HTTP/1.1" 200 -
+2026-04-26 18:50:19,880 INFO werkzeug - 127.0.0.1 - - [26/Apr/2026 18:50:19] "GET /api/company/1edfd5aa4bc5453293a5561a591ee8ff/email-template HTTP/1.1" 200 -
+2026-04-26 18:50:19,894 INFO werkzeug - 127.0.0.1 - - [26/Apr/2026 18:50:19] "GET /api/company/1edfd5aa4bc5453293a5561a591ee8ff/email-template HTTP/1.1" 200 -
+2026-04-26 18:50:22,587 INFO app.services.email_service - Attempting to send email to lesnar.abhay@gmail.com via smtp.gmail.com:587
+2026-04-26 18:50:25,924 INFO app.services.email_service - Email sent successfully to lesnar.abhay@gmail.com
+2026-04-26 18:50:25,927 INFO app.routes.company_routes - Selection email sent to lesnar.abhay@gmail.com for company 1edfd5aa4bc5453293a5561a591ee8ff
+2026-04-26 18:50:25,929 INFO app.services.email_service - Attempting to send email to john.doe@gmail.com via smtp.gmail.com:587
+2026-04-26 18:50:29,213 INFO app.services.email_service - Email sent successfully to john.doe@gmail.com
+2026-04-26 18:50:29,217 INFO app.routes.company_routes - Selection email sent to john.doe@gmail.com for company 1edfd5aa4bc5453293a5561a591ee8ff
+2026-04-26 18:50:29,219 INFO app.services.email_service - Attempting to send email to abhayyyayo@gmail.com via smtp.gmail.com:587
+2026-04-26 18:50:32,577 INFO app.services.email_service - Email sent successfully to abhayyyayo@gmail.com
+2026-04-26 18:50:32,580 INFO app.routes.company_routes - Selection email sent to abhayyyayo@gmail.com for company 1edfd5aa4bc5453293a5561a591ee8ff
+2026-04-26 18:50:32,581 INFO werkzeug - 127.0.0.1 - - [26/Apr/2026 18:50:32] "POST /api/company/1edfd5aa4bc5453293a5561a591ee8ff/email-template/send HTTP/1.1" 200 -
